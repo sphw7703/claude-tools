@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 732" width="1280" height="732" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 864" width="1280" height="864" role="img" aria-labelledby="t d">
   <title id="t">The skill box</title>
-  <desc id="d">The pixel mascot carries a toolbox; eleven skills come out of it: light-research, skill-forge, video-transcript, media-download, web-fetch, site-design, mac-control, geo-seo, repo-showcase, promo-codes and apple-design.</desc>
+  <desc id="d">The pixel mascot carries a toolbox; thirteen skills come out of it: light-research, skill-forge, video-transcript, media-download, web-fetch, site-design, mac-control, geo-seo, repo-showcase, promo-codes, apple-design, unslop and impeccable.</desc>
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -35,8 +35,8 @@
     </g>
   </defs>
 
-  <rect width="1280" height="732" rx="28" fill="url(#bg)"/>
-  <rect width="1280" height="732" rx="28" fill="url(#dots)"/>
+  <rect width="1280" height="864" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="864" rx="28" fill="url(#dots)"/>
 
   <g class="sans">
     <text x="60" y="78" font-size="34" font-weight="700" fill="#F0EEE6">The skill box</text>
@@ -150,6 +150,13 @@
       <rect class="ic" x="18" y="20" width="34" height="26" rx="4"/><path class="ic" d="M24 28h14M24 34h22M24 40h10"/><path class="ic" d="M58 20v26M54 20h8M54 46h8"/>
       <text x="18" y="76" class="mono" font-size="16" fill="#F0EEE6">unslop</text>
       <text x="18" y="100" font-size="14" fill="#A8A69E">AI-looking UI, redesigned</text>
+    </g>
+    <!-- impeccable -->
+    <g transform="translate(432 688)">
+      <rect class="card" width="248" height="118" rx="14"/>
+      <rect class="ic" x="18" y="18" width="44" height="30" rx="4"/><path class="ic" d="M26 33l6 6 12-12"/><path class="ic" d="M50 24h6M50 31h6M50 38h6"/>
+      <text x="18" y="76" class="mono" font-size="16" fill="#F0EEE6">impeccable</text>
+      <text x="18" y="100" font-size="14" fill="#A8A69E">design audit and polish</text>
     </g>
   </g>
 </svg>
