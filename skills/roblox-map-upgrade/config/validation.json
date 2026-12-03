@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "validation proportionnée à la nature du lot (norme des maps, mesurée le 2026-12-03)",
+  "reglage": {
+    "capture": "capture_restreinte",
+    "exigence": "Réglage seul (lumière, ciel, matière, teinte) : contrôle rapide du jeu, puis UNE capture restreinte (séries ref, joueur, horizon) aux mêmes cadrages, groupée pour plusieurs lieux dans une même séance Studio quand c'est possible. Pas de tour complet."
+  },
+  "pose": {
+    "capture": "capture_apres",
+    "exigence": "Pose, relief, eau, collisions, éléments de jeu ou pièges : Studio obligatoire. Marche, saut et collisions éprouvés en jeu (et tir à travers les vides pour un jeu de tir), contrôles du jeu verts, tour d'audit complet aux mêmes cadrages que l'avant, après le remaillage du Terrain (attendre une à deux minutes après une grosse écriture)."
+  },
+  "kit": {
+    "capture": "capture_apres",
+    "exigence": "Kit ou objet modélisé : planches Blender relues et contrôles bloquants du kit ; UN essai en jeu par famille de kit (le premier objet envoyé, vu dans Studio : échelle, sens, matière sous la lumière du lieu), pas un par objet ; brouillons à 512 px, définition finale au dernier tour seulement. La pose du kit suit ensuite la validation « pose » (Studio, tour complet aux mêmes cadrages)."
+  },
+  "fin_de_passe": "Un juge par lieu, sur les captures avant et après, toujours : jamais supprimé, jamais un par lot. Un lot qui touche plusieurs natures applique la validation de la plus exigeante.",
+  "mobile": {
+    "capture": "capture_restreinte",
+    "exigence": "Paliers mobile : par le skill dédié quand il existera (mesure sur appareil). Tant qu'il n'existe pas, la passe se saute avec son motif."
+  },
+  "bots": "Toute passe qui touche au sol ou aux collisions rejoue une partie avec bots (déplacements, chutes, couverts, fin de manche normale) et en joint la preuve au rapport de lot (champ « partie_bots »)."
+}

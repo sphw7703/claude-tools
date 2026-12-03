@@ -1,0 +1,222 @@
+{
+  "version": 2,
+  "source": "norme des maps du jeu (ordre conseillé des passes, critères d'une map finie), campagne MAPS-AAA du 2026-12-03 ; six ajouts du gérant du 2026-12-03, 19 h 15 (son, bots, caméras, identité, mobile, chargement)",
+  "passes": [
+    {
+      "id": "p1",
+      "nom": "Lumière et ciel",
+      "nature": "reglage",
+      "contenu": "profil de lumière propre au lieu : heure et soleil cohérents, ombres portées sur les volumes porteurs, atmosphère, lumières locales au budget, ciel à six faces calé sur le soleil (ou ciel de famille recalé si le ciel pèse moins de 15 % d'un cadrage)",
+      "moyen": "réglages de Config (profil du lieu), ciel peint par l'outil du jeu ; le plus grand gain visible par heure",
+      "familles": [
+        "lumière",
+        "plafond ou ciel",
+        "ensemble"
+      ],
+      "criteres": [
+        "aucune surface brûlée (luminance sous 0,95) ni zone bouchée ; joueurs et danger lisibles",
+        "halo du ciel à moins de 5 degrés du soleil ; ombres portées visibles",
+        "aucune dominante de couleur parasite (voile, cyan, violet) ; profondeur de champ éteinte hors caméra fixe de menu",
+        "cadre figé de la mort à moins de 25 % de noir"
+      ],
+      "outils": [
+        "capture_restreinte",
+        "budget"
+      ]
+    },
+    {
+      "id": "p2",
+      "nom": "Relief et eau",
+      "nature": "pose",
+      "contenu": "sols d'extérieur, abords, rives, collines et eau en Terrain écrit par script (sonder, lisser, écrire), matière par la pente, eau par le canal liquide là où l'on nage, liquide maillé là où l'on tombe ou meurt",
+      "moyen": "brique de relief du jeu (Config gelée du lieu, module pur testé, réglage Actif de retour arrière)",
+      "familles": [
+        "sols",
+        "abords et horizon",
+        "eau et liquides",
+        "hitbox et collisions"
+      ],
+      "criteres": [
+        "aucun sol plat hors bâtiment ; surface de jeu inchangée sauf règle qui le permet",
+        "rien ne flotte ni ne s'enfonce (appui à 0,05 stud près) ; aucune marche cachée au raccord terrain et bâti",
+        "marche de 1,2 stud au plus, rampe de 35 degrés au plus",
+        "Terrain sous le plafond de mémoire du profil ; captures prises après le remaillage du client"
+      ],
+      "outils": [
+        "partie_bots",
+        "relief",
+        "valider_jeu",
+        "capture_apres",
+        "budget"
+      ],
+      "touche_sol": true
+    },
+    {
+      "id": "p3",
+      "nom": "Matières",
+      "nature": "reglage",
+      "contenu": "fin du plastique uni : variantes de matière par thème, trims d'architecture, sols, dalles, tables, obstacles et pads ; on ne texture pas ce que la passe 4 ou 5 refait",
+      "moyen": "matières et variantes en Config, planches de trims cuites sous Blender par la file",
+      "familles": [
+        "matières et textures",
+        "sols",
+        "murs et parois",
+        "éléments de jeu"
+      ],
+      "criteres": [
+        "aucun pavage ni texture étirée lisible ; échelle de matière cohérente",
+        "aucune couleur de la bande interdite (garde de teinte du jeu) ; aucune imagerie interdite par les règles du jeu",
+        "cartes de 1 024 px au plus"
+      ],
+      "outils": [
+        "capture_restreinte",
+        "kit_fabriquer"
+      ]
+    },
+    {
+      "id": "p4",
+      "nom": "Abords, horizon et profondeurs",
+      "nature": "pose",
+      "contenu": "imposteurs d'horizon, lointains, fonds de vide construits (parois, strates, éléments en contrebas, brume en couches, lumière qui se perd), liquides maillés animés",
+      "moyen": "maillages Blender, code client des fonds et horizons, relief d'arène borné",
+      "familles": [
+        "abords et horizon",
+        "profondeur et vide",
+        "eau et liquides",
+        "éléments qui tuent"
+      ],
+      "criteres": [
+        "0 image du tour (séries ensemble, horizon, joueur) avec un bord du monde, un aplat sous l'horizon ou un décor coupé net",
+        "profondeur lisible là où l'on tombe ; la zone qui tue est celle que l'on voit",
+        "tête du mort au-dessus de l'eau, caméra hors du décor"
+      ],
+      "outils": [
+        "partie_bots",
+        "kit_fabriquer",
+        "capture_apres",
+        "budget"
+      ],
+      "touche_sol": true
+    },
+    {
+      "id": "p5",
+      "nom": "Kits et architecture",
+      "nature": "kit",
+      "contenu": "parois, garde-corps, portes, grilles, bouches de ventilation, lampes, tuyaux, mobilier, pièges, pièce maîtresse du lieu : maillages de kit (profils, pièces d'appui, quincaillerie, PBR, usure), sous-composants au catalogue",
+      "moyen": "kits Blender par la file du jeu, contrôles bloquants du kit, envoi sous la garde, pose par règles, collision fidèle à la forme",
+      "familles": [
+        "structure et architecture",
+        "accessoires et petits objets",
+        "éléments qui tuent",
+        "hitbox et collisions"
+      ],
+      "criteres": [
+        "10 000 triangles par maillage, cartes de 1 024 px, 0 paire de faces au même plan, base à 0,01 stud",
+        "un essai en jeu par famille de kit (échelle, sens, matière sous la lumière du lieu)",
+        "hitbox fidèle : un vide visible laisse passer tir et regard, un plein arrête, on marche dessus sans se coincer ni flotter",
+        "chaque objet sur mesure au catalogue commun avec ses sous-composants ; boîtes du plan comparées au millième"
+      ],
+      "outils": [
+        "partie_bots",
+        "kit_fabriquer",
+        "kit_livrer",
+        "kit_assembler",
+        "kit_envoi",
+        "valider_jeu",
+        "capture_apres",
+        "budget"
+      ],
+      "touche_sol": true
+    },
+    {
+      "id": "p6",
+      "nom": "Végétation",
+      "nature": "pose",
+      "contenu": "arbres, roches, fleurs du catalogue posés par règles sur le champ du relief (bosquets, buissons au pied, couloirs de vue libres) ; la vie du décor vient à la passe p7",
+      "moyen": "catalogue et magasin gratuit avec fiche QA par asset, pose par règles",
+      "familles": [
+        "accessoires et petits objets",
+        "abords et horizon"
+      ],
+      "criteres": [
+        "troncs et rochers solides, feuillage traversable ; rien de posé dans la boîte d'un objet bâti",
+        "aucun script, son ni texte caché dans un asset du magasin"
+      ],
+      "outils": [
+        "partie_bots",
+        "capture_apres",
+        "budget"
+      ],
+      "touche_sol": true
+    },
+    {
+      "id": "p7",
+      "nom": "Vie du décor et son",
+      "nature": "pose",
+      "touche_sol": false,
+      "contenu": "dernière itération de chaque map : vie du décor (eau, herbe, vent, nuages, particules, balancements) et son : ambiance légère propre au lieu (jamais bruit blanc ni assourdissante), sons attachés aux objets qui en font (fontaine, torche, machine, eau), bruits de pas accordés aux matières posées, acoustique du lieu ; musique seulement dans les règles du registre du jeu",
+      "moyen": "code client de la vie du décor, sons du catalogue ou générés selon les règles du jeu, réglages de Config",
+      "familles": [
+        "effets et vie",
+        "son",
+        "ensemble"
+      ],
+      "criteres": [
+        "animations arrêtées hors de l'arène du joueur, en qualité basse et au-delà de 150 studs",
+        "ambiance sonore légère, sons d'objets localisés et bornés en distance, pas par matière (MeshPart.Material réglée sous une SurfaceAppearance)",
+        "musique conforme aux règles du registre du jeu (pas de fond musical là où une règle l'interdit)",
+        "son et vie écoutés et vus en Studio, aucun son sans source visible"
+      ],
+      "outils": [
+        "son",
+        "capture_apres",
+        "budget"
+      ]
+    },
+    {
+      "id": "p8",
+      "nom": "Finition",
+      "nature": "pose",
+      "contenu": "collisions, mineurs restants de la grille, scintillement, interpénétrations, budget mesuré ; caméras du film, du spectateur et de la mort recadrées sur la nouvelle map et jugées ; nom affiché, textes des quatre langues et image de chargement (vraie capture) accordés à la nouvelle identité ; temps de chargement mesuré et consigné",
+      "moyen": "contrôles du jeu, Studio, outil d'illustration",
+      "familles": [
+        "hitbox et collisions",
+        "technique",
+        "ensemble"
+      ],
+      "criteres": [
+        "aucun décor atteignable qui semble solide et se traverse, aucun faux sol visible",
+        "aucun scintillement ; images par seconde, triangles et Terrain sous les plafonds du profil",
+        "illustration refaite par une vraie capture en jeu",
+        "cadres du film, du spectateur et de la mort recadrés et jugés sur captures",
+        "nom affiché, clés de texte dans les quatre langues et image de chargement accordés à l'identité retenue",
+        "temps de chargement mesuré et consigné (aucun plafond strict : la qualité prime, une hausse légère est acceptée)"
+      ],
+      "outils": [
+        "partie_bots",
+        "valider_jeu",
+        "saillies",
+        "capture_apres",
+        "budget",
+        "illustration"
+      ],
+      "touche_sol": true
+    },
+    {
+      "id": "p9",
+      "nom": "Paliers de qualité mobile",
+      "nature": "mobile",
+      "touche_sol": false,
+      "accroche": true,
+      "contenu": "toute dernière étape : paliers de qualité pour téléphone (niveau de détail, fusion des lointains, vie et ombres coupées), mesurés sur appareil",
+      "moyen": "skill dédié « alléger une map pour mobile », envisagé et pas encore écrit : point d'accroche seulement",
+      "familles": [
+        "technique"
+      ],
+      "criteres": [
+        "paliers mesurés sur appareil ; rendu ordinateur inchangé"
+      ],
+      "outils": []
+    }
+  ]
+}
