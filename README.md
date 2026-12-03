@@ -50,7 +50,7 @@ It is built around three goals:
 | `kit/agents/` | 10 subagents, each pinned to a model and an effort (table below) |
 | `kit/hooks/subagent-gate.py` | The routing hook that enforces the matrix |
 | `kit/settings.snippet.json` | Model pins, hook registration, no AI attribution in commits |
-| `skills/` | 14 skills, each with a tested script |
+| `skills/` | 13 skills, each with a tested script |
 | `lib/` | Helpers shared by skills (local settings, proxy fallback) |
 | `tools/` | Pre-commit checks and a one-command skill publisher |
 
@@ -86,7 +86,6 @@ It is built around three goals:
 | [`apple-design`](skills/apple-design) | Apple-style interface rules (feedback, spring motion, materials, typography, accessibility), applied to every UI Claude builds | nothing | yes |
 | [`unslop`](skills/unslop) | Turns AI-looking UI into a designed interface: audit of the tells, a direction from the product, nine fix passes. Third-party skill by [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 | Playwright (snapshots), ffmpeg (story video) | partly (scripts need a browser) |
 | [`impeccable`](skills/impeccable) | Design fluency for frontends: 24 commands (`audit`, `critique`, `polish`, `typeset`, `quieter`...) and an anti-pattern detector for AI-looking UI. Third-party skill by [Paul Bakaus](https://github.com/pbakaus/impeccable), Apache 2.0 | engine binary (downloaded once, checksum-verified) | no |
-| [`roblox-map-upgrade`](skills/roblox-map-upgrade) | Brings a playable Roblox map to a premium level pass by pass: audit, counter-audit, art direction, then light, relief, materials, surroundings, kits, life and sound, each judged on before and after screenshots. A state script refuses to advance without proof and writes the next agent brief | Python, a game profile (capture, budget and kit tools of the game) | no |
 
 ## Install
 
