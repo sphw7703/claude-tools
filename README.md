@@ -50,7 +50,7 @@ It is built around three goals:
 | `kit/agents/` | 10 subagents, each pinned to a model and an effort (table below) |
 | `kit/hooks/subagent-gate.py` | The routing hook that enforces the matrix |
 | `kit/settings.snippet.json` | Model pins, hook registration, no AI attribution in commits |
-| `skills/` | 13 skills, each with a tested script |
+| `skills/` | 13 skills; most ship a tested script, a few (`apple-design`, `skill-forge`) are instructions only |
 | `lib/` | Helpers shared by skills (local settings, proxy fallback) |
 | `tools/` | Pre-commit checks and a one-command skill publisher |
 
@@ -162,6 +162,10 @@ in any copy or adaptation; details in [`skills/unslop/NOTICE.md`](skills/unslop/
 
 Also third-party: [`skills/impeccable`](skills/impeccable) by Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)),
 under the [Apache License 2.0](skills/impeccable/LICENSE); see [`skills/impeccable/NOTICE.md`](skills/impeccable/NOTICE.md).
+
+And [`skills/apple-design`](skills/apple-design), adapted from Emil Kowalski's
+[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/apple-design), under the
+[MIT License](skills/apple-design/LICENSE); see [`skills/apple-design/NOTICE.md`](skills/apple-design/NOTICE.md).
 
 ---
 
