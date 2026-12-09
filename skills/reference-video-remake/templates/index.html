@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="js/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="film" data-start="0" data-duration="{{DURATION}}" data-fps="{{FPS}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}">
+  <div id="stage" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="0" style="--z: {{ZOOM}}"></div>
+{{AUDIO}}</div>
+<script src="js/plan.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+  (function () {
+    const FPS = {{FPS}};
+    const OFFSET = window.FILM_OFFSET || 0;   // set only by the short test file render-blur.mjs writes
+    const DURATION = {{DURATION}};
+    const stage = document.getElementById("stage");
+
+    // The engine renders motion blur by seeking sub-frame times across a 180° shutter and averaging them.
+    // Keep those samples on the frame's own side of every cut, and draw still frames ("1" in the plan) sharp.
+    function shutterTime(t) {
+      const f = Math.round(t * FPS), ft = f / FPS;
+      if (Math.abs(t - ft) < 1e-7) return t;
+      if (window.BLUR_PLAN && window.BLUR_PLAN[f] === "1") return ft;
+      for (const c of window.FILM.CUTS) {
+        if (t > ft && c > ft && c <= t) return c - 1e-4;
+        if (t < ft && c > t && c <= ft) return c;
+      }
+      return Math.max(0, t);
+    }
+
+    // Register the timeline synchronously; the clock draws once fonts and the scene graph are ready.
+    let render = null, last = 0;
+    const clock = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; last = v + OFFSET; if (render) render(shutterTime(last)); } };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(clock, { t: DURATION, duration: DURATION, ease: "none" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["film"] = tl;
+
+    (async function () {
+      await document.fonts.ready;
+      render = window.FILM.mount(stage);
+      await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+      render(shutterTime(last));
+    })();
+  })();
+</script>
+</body>
+</html>

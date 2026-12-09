@@ -1,0 +1,10 @@
+/* Scenes are authored on a 1920x1080 stage; --z scales it to the output size. */
+html, body { margin: 0; padding: 0; background: #F4F6FB; overflow: hidden; }
+#root { position: relative; width: {{WIDTH}}px; height: {{HEIGHT}}px; overflow: hidden; background: #F4F6FB; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; zoom: var(--z, 1); overflow: hidden;
+  font-family: system-ui, sans-serif; color: #141C38; background: #F4F6FB; }
+.layer { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.layer.persp { perspective: 1400px; perspective-origin: 50% 50%; }
+.c { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+.o { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.word { white-space: nowrap; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
