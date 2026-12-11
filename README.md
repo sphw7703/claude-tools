@@ -87,6 +87,7 @@ It is built around three goals:
 | [`apple-design`](skills/apple-design) | Apple-style interface rules (feedback, spring motion, materials, typography, accessibility), applied to every UI Claude builds | nothing | yes |
 | [`unslop`](skills/unslop) | Turns AI-looking UI into a designed interface: audit of the tells, a direction from the product, nine fix passes. Third-party skill by [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 | Playwright (snapshots), ffmpeg (story video) | partly (scripts need a browser) |
 | [`impeccable`](skills/impeccable) | Design fluency for frontends: 24 commands (`audit`, `critique`, `polish`, `typeset`, `quieter`...) and an anti-pattern detector for AI-looking UI. Third-party skill by [Paul Bakaus](https://github.com/pbakaus/impeccable), Apache 2.0 | engine binary (downloaded once, checksum-verified) | no |
+| [`session-org`](skills/session-org) | Runs a project as linked Claude sessions: a leader routes each instruction to the team session for that area, teams send full reports back | Claude desktop app session tools | no |
 
 ## Install
 
